@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" role="img" aria-label="AI 伴侣头像">
+  <defs>
+    <linearGradient id="bg" x1="52" y1="29" x2="314" y2="328" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffe3ea"/>
+      <stop offset=".48" stop-color="#f8a7ba"/>
+      <stop offset="1" stop-color="#76c8be"/>
+    </linearGradient>
+    <linearGradient id="hair" x1="106" y1="77" x2="252" y2="275" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4d3442"/>
+      <stop offset="1" stop-color="#1f2229"/>
+    </linearGradient>
+  </defs>
+  <circle cx="180" cy="180" r="166" fill="url(#bg)"/>
+  <path d="M88 298c13-48 46-76 92-76s79 28 92 76c-27 19-58 29-92 29s-65-10-92-29Z" fill="#fff8fa"/>
+  <path d="M92 173c0-68 34-112 89-112 57 0 90 43 90 112 0 71-29 116-90 116-60 0-89-45-89-116Z" fill="url(#hair)"/>
+  <path d="M124 181c0-45 24-78 57-78s56 33 56 78c0 48-23 80-56 80s-57-32-57-80Z" fill="#ffd9cf"/>
+  <path d="M113 169c20-8 45-29 57-56 19 33 49 48 78 54-5-43-30-75-67-75-38 0-63 32-68 77Z" fill="url(#hair)"/>
+  <circle cx="154" cy="187" r="6" fill="#302732"/>
+  <circle cx="208" cy="187" r="6" fill="#302732"/>
+  <path d="M169 221c8 7 17 7 25 0" fill="none" stroke="#ba5367" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="139" cy="209" r="10" fill="#f5a4aa" opacity=".58"/>
+  <circle cx="222" cy="209" r="10" fill="#f5a4aa" opacity=".58"/>
+  <path d="M128 302c12-31 29-47 52-47s41 16 53 47" fill="#c74768" opacity=".88"/>
+  <path d="M262 93c19 8 33 25 37 45" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".7"/>
+</svg>

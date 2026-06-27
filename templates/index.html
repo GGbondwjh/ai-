@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>心动伴侣</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  </head>
+  <body>
+    {% if user %}
+      <main class="app-shell" data-logged-in="true">
+        <aside class="profile-panel">
+          <div class="brand">
+            <img src="{{ url_for('static', filename='assets/companion.svg') }}" alt="伴侣头像" class="avatar">
+            <div>
+              <p class="eyebrow">AI 伴侣</p>
+              <h1>心动伴侣</h1>
+            </div>
+          </div>
+
+          <form id="profileForm" class="profile-form">
+            <label>
+              伴侣昵称
+              <input id="profileName" name="name" maxlength="40" required>
+            </label>
+            <label>
+              她的性格
+              <textarea id="profilePersonality" name="personality" maxlength="240" rows="5" required></textarea>
+            </label>
+            <label>
+              对你的称呼
+              <input id="profileNickname" name="user_nickname" maxlength="40" required>
+            </label>
+            <button type="submit">保存设定</button>
+            <p id="profileStatus" class="form-status" aria-live="polite"></p>
+          </form>
+
+          <form action="{{ url_for('logout') }}" method="post">
+            <button class="ghost-button" type="submit">退出登录</button>
+          </form>
+        </aside>
+
+        <section class="chat-panel">
+          <header class="chat-header">
+            <div>
+              <p class="eyebrow">欢迎回来，{{ user.username }}</p>
+              <h2 id="chatTitle">今晚想和她聊点什么？</h2>
+            </div>
+            <span class="online-dot">在线</span>
+          </header>
+
+          <div id="messages" class="messages" aria-live="polite"></div>
+
+          <form id="chatForm" class="chat-form">
+            <textarea id="messageInput" maxlength="2000" rows="2" placeholder="告诉她你今天发生了什么..." required></textarea>
+            <button type="submit">发送</button>
+          </form>
+          <p id="chatStatus" class="chat-status" aria-live="polite"></p>
+        </section>
+      </main>
+      <script src="{{ url_for('static', filename='app.js') }}"></script>
+    {% else %}
+      <main class="auth-shell">
+        <section class="auth-hero">
+          <img src="{{ url_for('static', filename='assets/companion.svg') }}" alt="伴侣头像" class="hero-avatar">
+          <p class="eyebrow">AI 恋爱模拟</p>
+          <h1>心动伴侣</h1>
+          <p>一个会记住你、陪你聊天、回应你情绪的中文 AI 伴侣网页。</p>
+        </section>
+
+        <section class="auth-card">
+          {% if error %}
+            <p class="error-message">{{ error }}</p>
+          {% endif %}
+          <div class="auth-grid">
+            <form action="{{ url_for('login') }}" method="post">
+              <h2>登录</h2>
+              <label>
+                用户名
+                <input name="username" autocomplete="username" required>
+              </label>
+              <label>
+                密码
+                <input name="password" type="password" autocomplete="current-password" required>
+              </label>
+              <button type="submit">进入聊天</button>
+            </form>
+
+            <form action="{{ url_for('register') }}" method="post">
+              <h2>注册</h2>
+              <label>
+                用户名
+                <input name="username" minlength="3" maxlength="40" autocomplete="username" required>
+              </label>
+              <label>
+                密码
+                <input name="password" type="password" minlength="6" autocomplete="new-password" required>
+              </label>
+              <button type="submit">创建账号</button>
+            </form>
+          </div>
+        </section>
+      </main>
+    {% endif %}
+  </body>
+</html>
